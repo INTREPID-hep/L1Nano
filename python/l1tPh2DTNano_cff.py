@@ -26,6 +26,10 @@ p2L1MuonTablesTask = cms.Task(
     dtExtPhiTable,
     dtExtThetaTable,
 
+    # DT shower primitives
+    convertDTShowers,
+    dtShowerTable,
+
 )
 
 def addPh2L1MuonObjects(process):

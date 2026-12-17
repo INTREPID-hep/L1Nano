@@ -659,6 +659,46 @@ dtExtThetaTable = cms.EDProducer(
      )
 )
 
+## DT Phase-2 shower primitives
+# first copy the container into a vector (plugins/DTPhase2L1ShowerForNANO.cc)
+convertDTShowers = cms.EDProducer("DTPhase2L1ShowerForNANO",
+     src = cms.InputTag("dtTriggerPhase2Shower"),
+)
+
+dtShowerTable = cms.EDProducer(
+    "SimpleTriggerL1Phase2MuDTShowerCollectionTableProducer",
+     src = cms.InputTag("convertDTShowers","muL1P2DTShowers"),
+     cut = cms.string(""),
+     name = cms.string("L1Phase2MuDTShower"),
+     doc = cms.string("DT Phase2 shower"),
+     singleton = cms.bool(False), # the number of entries is variable
+     variables = cms.PSet(
+           bxNum   = Var ("bxNum",int,doc="BX number"),
+           whNum   = Var ("whNum",int,doc="Wheel"),
+           scNum   = Var ("scNum",int,doc="Sector"),
+           stNum   = Var ("stNum",int,doc="Station"),
+           slNum   = Var ("slNum",int,doc="Superlayer"),
+           ndigis  = Var ("ndigis",int,doc="Number of digis in the shower"),
+           minWire = Var ("minWire",int,doc="Minimum wire of the shower"),
+           maxWire = Var ("maxWire",int,doc="Maximum wire of the shower"),
+           avgPos  = Var ("avg_pos",float,doc="Average horizontal position of the hit wires (local coordinates, wireHorizPos)"),
+           avgTime = Var ("avg_time",float,doc="Average TDC time stamp of the hits (TDC counts)"),
+     ),
+     # TODO (future): the wires profile (wiresProfile(), 96 ints per SP) can be added without C++ changes,
+     # since the producer is the "Collection" flavour. Add here:
+     # collectionVariables = cms.PSet(
+     #       L1Phase2MuDTShowerProfile = cms.PSet(
+     #            name = cms.string("L1Phase2MuDTShowerProfile"),
+     #            doc = cms.string("Wires profile of each shower (hits per wire, 96 wires per shower)"),
+     #            useCount = cms.bool(True),
+     #            useOffset = cms.bool(True),
+     #            variables = cms.PSet(
+     #                  nHits = Var ("wiresProfile","int",doc="Number of hits in the wire"),
+     #            ),
+     #       ),
+     # ),
+)
+
 
 ## L1 Objects
 p2L1TablesTask = cms.Task(
