@@ -72,3 +72,24 @@ def addDTPh2L1Nano(process):
 
     return process
 
+#### DT EMULATOR SETTINGS
+## To be used with cmsDriver: --customise PhysicsTools/L1Nano/l1tPh2DTNano_cff.customiseDTEmulators
+## Acts on the modules that SimL1Emulator runs, so the stored TPs/SPs are the ones feeding the rest of the L1.
+## Variations (e.g. threshold scans) can be added on top with --customise_commands.
+def customiseDTEmulators(process):
+    if hasattr(process, "dtTriggerPhase2Shower"):
+        shower = process.dtTriggerPhase2Shower
+        shower.debug = False              # True by default in the cfi
+        shower.showerTaggingAlgo = 1      # 0 = standalone, 1 = firmware like
+        shower.threshold_for_shower = 6
+
+    if hasattr(process, "dtTriggerPhase2PrimitiveDigis"):
+        am = process.dtTriggerPhase2PrimitiveDigis
+        am.debug = False
+        am.useRPC = False
+        # only exists in the dt_showers dev branch of the emulator
+        if hasattr(am, "unhardcoded_sectorgt12"):
+            am.unhardcoded_sectorgt12 = True
+
+    return process
+
