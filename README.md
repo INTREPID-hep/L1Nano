@@ -18,6 +18,10 @@ git clone git@github.com:cms-l1-dpg/Phase2-L1Nano.git PhysicsTools/L1Nano
 scram b -j 8
 ```
 
+> [!NOTE]
+> **DT trigger and shower primitives** (branch `dt-showers` of this fork): use `CMSSW_17_0_0_patch1` and, before cloning,
+> `git cms-merge-topic DanielEstrada971102:dt_showers-v1.2.1_17_0_X`; then clone this repo with `-b dt-showers`.
+
 ## Usage
 
 ### Direct config
@@ -25,6 +29,10 @@ scram b -j 8
 In the `test` directory there is a `cmsRun` config to rerun the L1 + **(L1 Track trigger)** + the P2GT emulator and produce the nano ntuple from these outputs.
 
 Usage: `cmsRun test/V44_rerunL1wTT_cfg.py`
+
+> [!NOTE]
+> **DT trigger and shower primitives**: `cmsRun test/rerunL1noTT_DTShowers_cmssw1700patch1_test_cfg.py` (50 events) or the `_cfg.py`
+> (all events). Shower branches: `L1Phase2MuDTShower_*`. The configs are generated with `test/makeDTShowersL1NanoCfg.sh`: change the script, not the configs.
 
 ### Via cmsDriver
 
