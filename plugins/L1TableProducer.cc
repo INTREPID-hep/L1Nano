@@ -54,6 +54,10 @@ typedef SimpleFlatTableProducer<L1Phase2MuDTThDigi> SimpleTriggerL1Phase2MuDTThD
 typedef SimpleFlatTableProducer<L1Phase2MuDTExtPhDigi> SimpleTriggerL1Phase2MuDTExtPhDigiTableProducer;
 typedef SimpleFlatTableProducer<L1Phase2MuDTExtThDigi> SimpleTriggerL1Phase2MuDTExtThDigiTableProducer;
 
+// DT Phase-2 shower primitives
+#include "DataFormats/L1DTTrackFinder/interface/L1Phase2MuDTShower.h"
+typedef SimpleCollectionFlatTableProducer<L1Phase2MuDTShower> SimpleTriggerL1Phase2MuDTShowerCollectionTableProducer;
+
 #include "FWCore/Framework/interface/MakerMacros.h"
 DEFINE_FWK_MODULE(SimpleL1VtxWordCandidateFlatTableProducer);
 DEFINE_FWK_MODULE(P2GTAlgoBlockFlatTableProducer);
@@ -72,3 +76,4 @@ DEFINE_FWK_MODULE(SimpleTriggerL1Phase2MuDTPhDigiTableProducer);
 DEFINE_FWK_MODULE(SimpleTriggerL1Phase2MuDTThDigiTableProducer);
 DEFINE_FWK_MODULE(SimpleTriggerL1Phase2MuDTExtPhDigiTableProducer);
 DEFINE_FWK_MODULE(SimpleTriggerL1Phase2MuDTExtThDigiTableProducer);
+DEFINE_FWK_MODULE(SimpleTriggerL1Phase2MuDTShowerCollectionTableProducer);
